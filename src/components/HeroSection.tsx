@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { SITE_PROFILE } from '../data/portfolioContent';
+import { ProtectedPortrait } from './ProtectedPortrait';
 
 const HERO_HIGHLIGHTS = [
   { label: 'Education', value: 'Teaching & Mentorship' },
@@ -17,7 +18,7 @@ export function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, 26]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 26]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 14]);
 
   return (
@@ -96,33 +97,52 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Editorial Overview Card (No Personal Photo) */}
+        {/* Right Column: Canvas-Rendered Protected Portrait */}
         <motion.div
           initial={{ opacity: 0, y: 18, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          style={{ y: cardY }}
+          style={{ y: portraitY }}
           className="lg:col-span-5"
         >
-          <div className="bg-[#FFFDF9] dark:bg-[#1A1816] border border-[#1C1B19]/12 dark:border-[#F5F1EA]/14 p-7 sm:p-9 shadow-[0_24px_60px_-28px_rgba(28,27,25,0.16)] dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]">
-            <p className="text-xs tracking-[0.18em] uppercase text-[#6B655E] dark:text-[#9E968A] font-medium mb-5">
-              Focus &amp; Craft
-            </p>
-            <dl className="divide-y divide-[#1C1B19]/10 dark:divide-[#F5F1EA]/12">
-              {HERO_HIGHLIGHTS.map((item) => (
-                <div key={item.label} className="py-4 first:pt-0 last:pb-0">
-                  <dt className="text-xs uppercase tracking-[0.14em] text-[#6B655E] dark:text-[#9E968A] mb-1">
-                    {item.label}
-                  </dt>
-                  <dd className="font-serif-editorial text-xl sm:text-2xl font-medium text-[#1C1B19] dark:text-[#F5F1EA]">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <figure className="mx-auto w-full max-w-[380px] lg:max-w-none bg-[#FFFDF9] dark:bg-[#1A1816] p-3 border border-[#1C1B19]/12 dark:border-[#F5F1EA]/14 shadow-[0_24px_60px_-28px_rgba(28,27,25,0.2)] dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]">
+            <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE2D6] dark:bg-[#26231F]">
+              <ProtectedPortrait
+                src={SITE_PROFILE.portraitSrc}
+                alt={SITE_PROFILE.portraitAlt}
+              />
+            </div>
+            <figcaption className="pt-3 px-1 flex items-center justify-between text-xs text-[#6B655E] dark:text-[#9E968A]">
+              <span>Protected Portrait</span>
+              <span>© {SITE_PROFILE.name}</span>
+            </figcaption>
+          </figure>
         </motion.div>
       </div>
+
+      {/* Focus & Craft Horizontal Overview Strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-8 pt-6 border-t border-[#1C1B19]/10 dark:border-[#F5F1EA]/12"
+      >
+        <p className="text-[11px] tracking-[0.18em] uppercase text-[#6B655E] dark:text-[#9E968A] font-medium mb-3">
+          Focus &amp; Craft
+        </p>
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {HERO_HIGHLIGHTS.map((item) => (
+            <div key={item.label}>
+              <dt className="text-xs uppercase tracking-[0.12em] text-[#6B655E] dark:text-[#9E968A] mb-0.5">
+                {item.label}
+              </dt>
+              <dd className="font-serif-editorial text-xl font-medium text-[#1C1B19] dark:text-[#F5F1EA]">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
 
       {/* Smooth Scroll-Down Indicator */}
       <motion.div

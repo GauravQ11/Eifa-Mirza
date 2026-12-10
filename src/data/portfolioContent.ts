@@ -35,6 +35,8 @@ export const SITE_PROFILE = {
     'Empowering minds, inspiring confidence, and giving voice to ideas that matter.',
   heroIntro:
     'Welcome to my portfolio—a closer look at my work in education, communication, and the causes that shape my writing.',
+  portraitSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.51.40_PM_fd48253c.jpeg',
+  portraitAlt: 'Portrait of Eifa Mirza holding a book',
 
   contact: {
     email: 'eifamirza23@gmail.com',

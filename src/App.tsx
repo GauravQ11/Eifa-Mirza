@@ -17,20 +17,23 @@ import { ThemeToggle } from './components/ThemeToggle';
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const saved = window.localStorage.getItem('eifa-theme');
-    if (saved === 'dark') return true;
+    if (typeof window === 'undefined') return true;
+    const saved = window.localStorage.getItem('eifa-theme-preference');
     if (saved === 'light') return false;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true;
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', isDark);
-    window.localStorage.setItem('eifa-theme', isDark ? 'dark' : 'light');
+    document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
 
-  const toggleTheme = () => setIsDark((prev) => !prev);
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      window.localStorage.setItem('eifa-theme-preference', next ? 'dark' : 'light');
+      return next;
+    });
+  };
 
   return (
     <div className="relative min-h-screen bg-[#FAF8F4] dark:bg-[#121110] text-[#1C1B19] dark:text-[#F5F1EA] transition-colors duration-300 protected-surface">
