@@ -2,207 +2,222 @@
  * ============================================================================
  * EIFA MIRZA PORTFOLIO — CENTRALIZED EDITABLE CONTENT
  * ============================================================================
- * Update photographs, copy, speaking events, and email contact details
- * here without touching layout components.
+ * Every section carries distinct, non-repetitive information written in the
+ * first person.
  * ============================================================================
  */
 
-export interface GalleryItem {
+export interface StoryCloudItem {
   id: string;
-  indexLabel: string;
-  title: string;
+  number: string;
+  label: string;
   category: string;
-  caption: string;
-  placeholderNote?: string;
-  src: string;
-  alt: string;
-  objectPositionClass?: string;
+  headline: string;
+  detail: string;
+  floatDuration: number;
+  floatDelay: number;
+  floatY: number;
+  floatX: number;
+  depth: number;
+  offsetClass: string;
 }
 
-export interface SpeakingEventPlaceholder {
-  id: string;
+export interface PassionItem {
+  number: string;
   title: string;
-  venue: string;
-  format: string;
-  dateLabel: string;
+  summary: string;
 }
 
 export const SITE_PROFILE = {
-  // EDITABLE: Primary identity and headlines
   name: 'Eifa Mirza',
-  subtitle: 'Educator | Author | Singer',
+  subtitle: 'Educator · Public Speaking Coach · Writer',
   heroHeadline:
-    'Empowering minds, inspiring confidence, and making learning meaningful.',
+    'Empowering minds, inspiring confidence, and giving voice to ideas that matter.',
   heroIntro:
-    'An educator at heart, a writer by craft, and a speaker driven by clarity and warmth—devoted to helping learners discover their voice, embrace curiosity, and grow with quiet confidence.',
-  // Primary portrait photograph
-  heroPortraitSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.38.40_PM_db7d2007.jpeg',
-  heroPortraitAlt: 'Portrait of Eifa Mirza',
-  heroPortraitCaption: 'Eifa Mirza · Educator, Author & Motivational Speaker',
+    'Welcome to my portfolio—a closer look at my work in education, communication, and the causes that shape my writing.',
 
-  // EDITABLE: Direct email contact details
   contact: {
     email: 'eifamirza23@gmail.com',
     emailHref: 'mailto:eifamirza23@gmail.com',
   },
 };
 
-export const HORIZONTAL_GALLERY_ITEMS: GalleryItem[] = [
+export const STORY_CLOUDS: StoryCloudItem[] = [
   {
-    id: 'frame-01',
-    indexLabel: '01 / 04',
-    title: 'Portrait Study',
-    category: 'Personal Portrait',
-    caption: 'Warmth, composure, and presence—bringing human connection to every room.',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.38.40_PM_db7d2007.jpeg',
-    alt: 'Portrait of Eifa Mirza',
-    objectPositionClass: 'object-[50%_20%]',
+    id: 'cloud-curiosity',
+    number: '01',
+    label: 'Journalism at Heart',
+    category: 'Mindset',
+    headline: 'Every meaningful story starts with honest curiosity.',
+    detail:
+      'What draws me toward journalism is the responsibility to look closer, ask thoughtful questions, and give fair space to perspectives that often go unheard.',
+    floatDuration: 6.2,
+    floatDelay: 0,
+    floatY: -9,
+    floatX: 5,
+    depth: 1.2,
+    offsetClass: 'lg:mt-2',
   },
   {
-    id: 'frame-02',
-    indexLabel: '02 / 04',
-    title: 'With Her Students',
-    category: 'Classroom & Mentorship',
-    caption: 'Real classroom moments—building trust, curiosity, and shared joy in learning.',
-    src: '/assets/aistudio/938742571_4257613241211564_9008481839256166111_n_d3d9abd0.jpg',
-    alt: 'Eifa Mirza smiling in the classroom alongside her students',
-    objectPositionClass: 'object-[50%_45%]',
+    id: 'cloud-listening',
+    number: '02',
+    label: 'Listening First',
+    category: 'Approach',
+    headline: 'Good communication begins long before anyone speaks.',
+    detail:
+      'Whether in a classroom or a conversation, I believe listening closely to people’s lived experiences is what makes words genuine and worth hearing.',
+    floatDuration: 7.0,
+    floatDelay: 0.6,
+    floatY: -11,
+    floatX: -6,
+    depth: 0.9,
+    offsetClass: 'lg:mt-8',
   },
   {
-    id: 'frame-03',
-    indexLabel: '03 / 04',
-    title: 'The Learning Desk',
-    category: 'Teaching & Preparation',
-    caption: 'Turning complex ideas into clear, structured conversations for every student.',
-    placeholderNote: 'Editorial study — Replaceable with additional classroom photos',
-    src: '/src/assets/images/gallery_teaching_desk_1796906613382.jpg',
-    alt: 'Warm sunlit wooden study desk with open linen notebook and brass fountain pen',
-    objectPositionClass: 'object-center',
+    id: 'cloud-confidence',
+    number: '03',
+    label: 'Steady Confidence',
+    category: 'Coaching',
+    headline: 'Confidence is built one clear thought at a time.',
+    detail:
+      'Helping hesitant speakers organize what they care about—and seeing them realize their own voice matters—is what I enjoy most about coaching.',
+    floatDuration: 6.6,
+    floatDelay: 1.1,
+    floatY: -8,
+    floatX: 6,
+    depth: 1.35,
+    offsetClass: 'lg:-mt-1',
   },
   {
-    id: 'frame-05',
-    indexLabel: '04 / 04',
-    title: 'Voice & Melody',
-    category: 'Music & Singing',
-    caption: 'Singing as a personal sanctuary—where rhythm meets expression.',
-    placeholderNote: 'Editorial study — Replaceable with singing studio photos',
-    src: '/src/assets/images/gallery_acoustic_corner_1796906614046.jpg',
-    alt: 'Minimalist acoustic corner with brushed-brass microphone and staff notebook',
-    objectPositionClass: 'object-center',
+    id: 'cloud-pages',
+    number: '04',
+    label: 'Quiet Pages',
+    category: 'Reflection',
+    headline: 'Writing helps me slow down and think clearly.',
+    detail:
+      'Away from fast noise, drafting blogs and personal reflections lets me examine everyday moments and turn ideas into clear, readable language.',
+    floatDuration: 7.4,
+    floatDelay: 0.3,
+    floatY: -10,
+    floatX: -5,
+    depth: 1.0,
+    offsetClass: 'lg:mt-6',
+  },
+  {
+    id: 'cloud-dialogue',
+    number: '05',
+    label: 'Open Debate',
+    category: 'Perspective',
+    headline: 'Constructive dialogue turns disagreement into understanding.',
+    detail:
+      'Stepping into Model United Nations rooms taught me how preparation, calm diplomacy, and global awareness help young people tackle serious issues together.',
+    floatDuration: 6.8,
+    floatDelay: 0.9,
+    floatY: -10,
+    floatX: 4,
+    depth: 1.15,
+    offsetClass: 'lg:mt-5',
+  },
+  {
+    id: 'cloud-fairness',
+    number: '06',
+    label: 'Voice for Justice',
+    category: 'Values',
+    headline: 'Words carry purpose when they stand for fairness.',
+    detail:
+      'I care about using speaking and writing not just to sound polished, but to question unfairness and encourage empathy and positive social change.',
+    floatDuration: 6.4,
+    floatDelay: 0.5,
+    floatY: -12,
+    floatX: 5,
+    depth: 1.25,
+    offsetClass: 'lg:-mt-2',
+  },
+  {
+    id: 'cloud-growth',
+    number: '07',
+    label: 'Student Growth',
+    category: 'Teaching Belief',
+    headline: 'Every learner grows with patience and the right guidance.',
+    detail:
+      'In my teaching, I focus on breaking down difficult ideas gently so students feel safe to ask questions and think for themselves.',
+    floatDuration: 7.2,
+    floatDelay: 1.4,
+    floatY: -8,
+    floatX: -6,
+    depth: 0.85,
+    offsetClass: 'lg:mt-7',
+  },
+  {
+    id: 'cloud-singing',
+    number: '08',
+    label: 'Joy of Singing',
+    category: 'Personal Note',
+    headline: 'Outside work, singing brings me quiet joy.',
+    detail:
+      'Alongside teaching and writing, singing is my personal creative space—a simple way to unwind and connect with melody and feeling.',
+    floatDuration: 7.6,
+    floatDelay: 1.2,
+    floatY: -9,
+    floatX: -4,
+    depth: 1.05,
+    offsetClass: 'lg:mt-1',
   },
 ];
 
-export const ABOUT_SECTION = {
-  eyebrow: 'About Eifa Mirza',
-  headline: 'A teacher by calling, a writer by instinct, and a voice that encourages.',
-  paragraphs: [
-    'At the heart of everything Eifa Mirza does is a genuine love for teaching. She believes education is not merely the transfer of syllabus notes, but the quiet art of helping another person trust their own mind.',
-    'Beyond the classroom, she expresses her ideas through writing—shaping reflections and thoughts with clarity and care. Fluent in English and deeply appreciative of thoughtful communication, she finds joy in turning abstract thoughts into words that resonate.',
-    'Whether guiding students through difficult concepts, speaking to motivate audiences toward steady self-belief, or unwinding through the personal joy of singing, she brings warmth, curiosity, and undivided attention to every pursuit.',
+export const ABOUT_EXPERIENCE = {
+  eyebrow: 'About & Experience',
+  headline: 'My journey in teaching, coaching, and aiming for journalism.',
+  storyParagraphs: [
+    'I want to become a journalist—an ambition rooted in my desire to explore people’s real-life experiences and speak up for justice and social causes.',
+    'Today, that same drive shapes my everyday work. With 2–3 years of teaching experience alongside my role as a part-time public speaking coach, I help learners build independent thought and express their ideas with clarity.',
   ],
-  pillars: [
+  experienceCards: [
+    {
+      label: 'Teaching Experience',
+      value: '2–3 Years in Education',
+      note: 'Guiding students over 2–3 years to strengthen comprehension, curiosity, and self-assurance.',
+    },
+    {
+      label: 'Current Role',
+      value: 'Part-Time Public Speaking Coach',
+      note: 'Working with learners on structured thinking, vocal presence, and confident delivery.',
+    },
+  ],
+};
+
+export const PASSIONS_ACHIEVEMENTS = {
+  eyebrow: 'Passions & Focus Areas',
+  headline: 'Writing, Speaking, MUN & Social Causes',
+  intro:
+    'Beyond my day-to-day teaching and coaching, these four areas capture how I put ideas into action.',
+  items: [
     {
       number: '01',
-      title: 'Genuine Love for Teaching',
-      detail: 'Dedicated to patient mentorship, conceptual clarity, and nurturing confident learners.',
+      title: 'Writing & Blogging',
+      summary:
+        'Publishing thoughtful reflections and articles that explore everyday life, learning, and human perspectives.',
     },
     {
       number: '02',
-      title: 'Expressing Ideas Through Words',
-      detail: 'Crafting thoughtful prose and reflections rooted in lived insight and curiosity.',
+      title: 'Public Speaking',
+      summary:
+        'Practicing clear, persuasive communication and mentoring students to speak without fear.',
     },
     {
       number: '03',
-      title: 'Motivating & Inspiring',
-      detail: 'Speaking with honesty and warmth to help individuals recognise their own potential.',
+      title: 'Model United Nations (MUN)',
+      summary:
+        'Participated in Model United Nations conferences, developing skills in leadership, diplomacy, and global discussion.',
     },
     {
       number: '04',
-      title: 'Fluent Communication & Song',
-      detail: 'Articulate in English expression, paired with a personal love for singing and melody.',
+      title: 'Social Causes',
+      summary:
+        'Raising my voice for fairness and justice while highlighting real-life stories that inspire positive change.',
     },
-  ],
+  ] as PassionItem[],
 };
 
-export const TEACHING_PHILOSOPHY = {
-  quote:
-    'Every student has the potential to grow. The right guidance can make all the difference.',
-  principles: [
-    {
-      index: '01',
-      title: 'Making Difficult Concepts Easier',
-      description: 'Turning complex topics into clear, relatable steps.',
-    },
-    {
-      index: '02',
-      title: 'Building Student Confidence',
-      description: 'Encouraging learners to ask questions without hesitation.',
-    },
-    {
-      index: '03',
-      title: 'Curiosity & Independent Thinking',
-      description: 'Moving beyond memorisation toward genuine understanding.',
-    },
-    {
-      index: '04',
-      title: 'Positive Learning Environment',
-      description: 'A calm, respectful space where steady progress feels rewarding.',
-    },
-    {
-      index: '05',
-      title: 'Becoming Better Learners',
-      description: 'Building reading, writing, and thinking habits that last.',
-    },
-  ],
-};
-
-export const SPEAKING_SECTION = {
-  eyebrow: 'Motivational Speaking',
-  headline: 'Words that steady the mind and awaken quiet resolve.',
-  approach:
-    'Eifa’s speaking style blends the clarity of an educator with genuine human warmth. Rather than relying on theatrical slogans, she connects through grounded stories, thoughtful questions, and practical perspective—leaving listeners encouraged to think clearly and act with confidence.',
-  themes: [
-    'Building authentic confidence in students and young adults',
-    'Cultivating curiosity, communication, and clarity of thought',
-    'Turning everyday setbacks into resilient learning habits',
-  ],
-  quotes: [
-    'Confidence is rarely loud; it is the quiet assurance that you are willing to learn.',
-    'The right question asked at the right moment can reshape how someone sees their future.',
-  ],
-  events: [
-    {
-      id: 'event-1',
-      title: 'Student Motivation & Clarity Session',
-      venue: 'Editable Institution / Auditorium Name',
-      format: 'Keynote & Interactive Q&A',
-      dateLabel: 'Date & City Placeholder',
-    },
-    {
-      id: 'event-2',
-      title: 'Workshop on Confident Communication',
-      venue: 'Editable Campus / Seminar Hall',
-      format: 'Youth & Educator Workshop',
-      dateLabel: 'Date & City Placeholder',
-    },
-  ] as SpeakingEventPlaceholder[],
-};
-
-export const MUSIC_SECTION = {
-  eyebrow: 'A Personal Note · Music & Singing',
-  headline: 'Where words rest, melody speaks.',
-  description:
-    'Alongside teaching and writing, singing remains one of Eifa Mirza’s dearest personal joys. Melody offers a quiet space for reflection, expression, and emotional balance—reminding her that communication is as much about tone and feeling as it is about language.',
-  imageSrc: '/src/assets/images/gallery_acoustic_corner_1796906614046.jpg',
-  imageAlt: 'Quiet acoustic corner with warm-toned microphone and music staff notebook',
-  archiveTitle: 'Recordings & Acoustic Notes',
-  archiveStatus:
-    'Selected vocal recordings and acoustic performances may be added here in the future with Eifa’s permission.',
-};
-
-export const COACHING_SECTION = {
-  eyebrow: 'Coaching & Classes',
-  headline: 'Direct Guidance & Mentorship',
-  description:
-    'For coaching, classes, and personal mentorship with Eifa Mirza, please connect directly by email.',
-};
+export const COPYRIGHT_NOTICE =
+  'All content on this website is my original work and must not be copied, captured, or reproduced without my permission.';

@@ -49,6 +49,30 @@
   text-wrap: balance;
 }
 
+/* Content & image protection helpers (preserves scrolling & button taps) */
+.protected-surface {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.protected-media {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Discourage Print / Save-as-PDF capture with solid black screen */
+@media print {
+  html,
+  body {
+    background: #000000 !important;
+  }
+  body * {
+    display: none !important;
+  }
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

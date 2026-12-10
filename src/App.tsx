@@ -6,15 +6,13 @@
 import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AnimatedDotBackground } from './components/AnimatedDotBackground';
-import { CoachingSection } from './components/CoachingSection';
 import { ContactSection } from './components/ContactSection';
+import { ContentProtection } from './components/ContentProtection';
 import { Footer } from './components/Footer';
+import { FloatingCloudsSection } from './components/FloatingCloudsSection';
 import { HeroSection } from './components/HeroSection';
-import { HorizontalGallerySection } from './components/HorizontalGallerySection';
-import { MusicSection } from './components/MusicSection';
 import { Navbar } from './components/Navbar';
-import { PhilosophySection } from './components/PhilosophySection';
-import { SpeakingSection } from './components/SpeakingSection';
+import { PassionsSection } from './components/PassionsSection';
 import { ThemeToggle } from './components/ThemeToggle';
 
 export default function App() {
@@ -35,21 +33,21 @@ export default function App() {
   const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
-    <div className="relative min-h-screen bg-[#FAF8F4] dark:bg-[#121110] text-[#1C1B19] dark:text-[#F5F1EA] transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#FAF8F4] dark:bg-[#121110] text-[#1C1B19] dark:text-[#F5F1EA] transition-colors duration-300 protected-surface">
       {/* Subtle animated dot background */}
       <AnimatedDotBackground isDark={isDark} />
+
+      {/* Content & screenshot deterrents */}
+      <ContentProtection />
 
       {/* Sticky 3-zone editorial navigation */}
       <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
 
       <main>
         <HeroSection />
-        <HorizontalGallerySection />
+        <FloatingCloudsSection />
         <AboutSection />
-        <PhilosophySection />
-        <SpeakingSection />
-        <MusicSection />
-        <CoachingSection />
+        <PassionsSection />
         <ContactSection />
       </main>
 

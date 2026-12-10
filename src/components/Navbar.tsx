@@ -9,10 +9,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'My Story', href: '#story' },
   { label: 'About', href: '#about' },
-  { label: 'Speaking', href: '#speaking' },
-  { label: 'Coaching', href: '#coaching' },
+  { label: 'Passions', href: '#passions' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
@@ -121,13 +121,6 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={handleLinkClick}
-              className="flex items-center min-h-[48px] px-2 text-base font-medium text-[#1C1B19] dark:text-[#F5F1EA] border-b border-[#1C1B19]/8 dark:border-[#F5F1EA]/10"
-            >
-              Contact
-            </a>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-3">
               <a

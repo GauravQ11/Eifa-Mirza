@@ -10,7 +10,8 @@ interface SafeImageProps {
 }
 
 /**
- * Resilient image component that prevents broken frames with a warm editorial fallback.
+ * Resilient image component with built-in drag, right-click, and long-press deterrents
+ * plus a warm editorial fallback if an asset fails to load.
  */
 export function SafeImage({
   src,
@@ -37,13 +38,25 @@ export function SafeImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div
+      className="relative w-full h-full protected-surface"
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading={loading}
+        draggable={false}
+        referrerPolicy="no-referrer"
+        onDragStart={(e) => e.preventDefault()}
+        onError={() => setHasError(true)}
+        className={`protected-media ${className}`}
+      />
+      {/* Transparent interaction guard preventing direct drag/save context target */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-transparent"
+      />
+    </div>
   );
 }
