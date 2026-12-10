@@ -1,8 +1,21 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { COACHING_SECTION, SITE_PROFILE } from '../data/portfolioContent';
 
 export function CoachingSection() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_PROFILE.contact.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  };
+
   return (
     <section
       id="coaching"
@@ -27,32 +40,41 @@ export function CoachingSection() {
           {COACHING_SECTION.description}
         </p>
 
-        <p className="font-serif-editorial text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F1EA] tabular-nums mb-8">
-          {SITE_PROFILE.contact.phoneDisplay}
+        <p className="font-serif-editorial text-2xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F1EA] break-all mb-8">
+          {SITE_PROFILE.contact.email}
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
           <motion.a
-            href={`tel:${SITE_PROFILE.contact.phoneHref}`}
+            href={`${SITE_PROFILE.contact.emailHref}?subject=${encodeURIComponent('Coaching & Classes Enquiry')}`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 text-sm font-medium bg-[#1C1B19] dark:bg-[#F5F1EA] text-[#FAF8F4] dark:text-[#121110] hover:bg-[#33312E] dark:hover:bg-[#E3DBD0] transition-colors whitespace-nowrap"
           >
-            <Phone className="w-4 h-4" />
-            <span>Call for Coaching</span>
+            <Mail className="w-4 h-4 shrink-0" />
+            <span>Email for Coaching</span>
           </motion.a>
 
-          <motion.a
-            href={`https://wa.me/${SITE_PROFILE.contact.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.button
+            type="button"
+            onClick={handleCopyEmail}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 text-sm font-medium border border-[#1C1B19]/25 dark:border-[#F5F1EA]/25 text-[#1C1B19] dark:text-[#F5F1EA] hover:bg-[#F1ECE2] dark:hover:bg-[#26231F] transition-colors whitespace-nowrap"
+            aria-label="Copy email address"
+            className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 text-sm font-medium border border-[#1C1B19]/25 dark:border-[#F5F1EA]/25 text-[#1C1B19] dark:text-[#F5F1EA] hover:bg-[#F1ECE2] dark:hover:bg-[#26231F] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp Coaching</span>
-          </motion.a>
+            {copiedEmail ? (
+              <>
+                <Check className="w-4 h-4 shrink-0" />
+                <span>Copied Email</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-4 h-4 shrink-0" />
+                <span>Copy Email</span>
+              </>
+            )}
+          </motion.button>
         </div>
       </motion.div>
     </section>

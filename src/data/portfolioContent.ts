@@ -2,7 +2,7 @@
  * ============================================================================
  * EIFA MIRZA PORTFOLIO — CENTRALIZED EDITABLE CONTENT
  * ============================================================================
- * Update photographs, copy, speaking events, and phone contact details
+ * Update photographs, copy, speaking events, and email contact details
  * here without touching layout components.
  * ============================================================================
  */
@@ -35,16 +35,15 @@ export const SITE_PROFILE = {
     'Empowering minds, inspiring confidence, and making learning meaningful.',
   heroIntro:
     'An educator at heart, a writer by craft, and a speaker driven by clarity and warmth—devoted to helping learners discover their voice, embrace curiosity, and grow with quiet confidence.',
-  // Enhanced 4K studio portrait with clean neutral backdrop
-  heroPortraitSrc: '/src/assets/images/eifa_mirza_studio_portrait_1796907400768.jpg',
-  heroPortraitAlt: 'Studio portrait of Eifa Mirza smiling warmly',
+  // Primary portrait photograph
+  heroPortraitSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.38.40_PM_db7d2007.jpeg',
+  heroPortraitAlt: 'Portrait of Eifa Mirza',
   heroPortraitCaption: 'Eifa Mirza · Educator, Author & Motivational Speaker',
 
-  // EDITABLE: Direct Phone & WhatsApp contact details
+  // EDITABLE: Direct email contact details
   contact: {
-    phoneDisplay: '78275 90206',
-    phoneHref: '+917827590206',
-    whatsappNumber: '917827590206',
+    email: 'eifamirza23@gmail.com',
+    emailHref: 'mailto:eifamirza23@gmail.com',
   },
 };
 
@@ -55,9 +54,9 @@ export const HORIZONTAL_GALLERY_ITEMS: GalleryItem[] = [
     title: 'Portrait Study',
     category: 'Personal Portrait',
     caption: 'Warmth, composure, and presence—bringing human connection to every room.',
-    src: '/src/assets/images/eifa_mirza_studio_portrait_1796907400768.jpg',
-    alt: 'Studio portrait of Eifa Mirza smiling warmly',
-    objectPositionClass: 'object-top',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.38.40_PM_db7d2007.jpeg',
+    alt: 'Portrait of Eifa Mirza',
+    objectPositionClass: 'object-[50%_20%]',
   },
   {
     id: 'frame-02',
@@ -205,5 +204,5 @@ export const COACHING_SECTION = {
   eyebrow: 'Coaching & Classes',
   headline: 'Direct Guidance & Mentorship',
   description:
-    'For coaching, classes, and personal mentorship with Eifa Mirza, please connect directly by phone or WhatsApp.',
+    'For coaching, classes, and personal mentorship with Eifa Mirza, please connect directly by email.',
 };

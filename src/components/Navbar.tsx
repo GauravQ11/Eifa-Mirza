@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Phone, Sun, X } from 'lucide-react';
+import { Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { SITE_PROFILE } from '../data/portfolioContent';
 
@@ -72,14 +72,14 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: 1 Primary Action (Scroll to Contact / Direct Phone) */}
+        {/* Zone 3: 1 Primary Action (Direct Email) */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
+            href={SITE_PROFILE.contact.emailHref}
             className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 text-xs font-medium tracking-wide bg-[#1C1B19] dark:bg-[#F5F1EA] text-[#FAF8F4] dark:text-[#121110] hover:bg-[#33312E] dark:hover:bg-[#E3DBD0] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1B19] dark:focus-visible:outline-[#F5F1EA]"
           >
-            <Phone className="w-3.5 h-3.5" />
-            <span className="tabular-nums">{SITE_PROFILE.contact.phoneDisplay}</span>
+            <Mail className="w-3.5 h-3.5" />
+            <span>{SITE_PROFILE.contact.email}</span>
           </a>
 
           <button
@@ -131,12 +131,12 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
 
             <div className="pt-4 flex flex-col sm:flex-row gap-3">
               <a
-                href={`tel:${SITE_PROFILE.contact.phoneHref}`}
+                href={SITE_PROFILE.contact.emailHref}
                 onClick={handleLinkClick}
                 className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm font-medium bg-[#1C1B19] dark:bg-[#F5F1EA] text-[#FAF8F4] dark:text-[#121110]"
               >
-                <Phone className="w-4 h-4" />
-                <span className="tabular-nums">Call {SITE_PROFILE.contact.phoneDisplay}</span>
+                <Mail className="w-4 h-4 shrink-0" />
+                <span className="truncate">{SITE_PROFILE.contact.email}</span>
               </a>
 
               <button

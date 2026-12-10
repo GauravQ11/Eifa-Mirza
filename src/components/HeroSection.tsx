@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ArrowDown, ArrowRight, Phone } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { SITE_PROFILE } from '../data/portfolioContent';
 import { SafeImage } from './SafeImage';
@@ -80,13 +80,13 @@ export function HeroSection() {
             </motion.a>
 
             <motion.a
-              href={`tel:${SITE_PROFILE.contact.phoneHref}`}
+              href={SITE_PROFILE.contact.emailHref}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 text-sm font-medium border border-[#1C1B19]/25 dark:border-[#F5F1EA]/25 text-[#1C1B19] dark:text-[#F5F1EA] hover:bg-[#F1ECE2] dark:hover:bg-[#1E1C19] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1B19] dark:focus-visible:outline-[#F5F1EA]"
             >
-              <Phone className="w-4 h-4" />
-              <span className="tabular-nums">{SITE_PROFILE.contact.phoneDisplay}</span>
+              <Mail className="w-4 h-4 shrink-0" />
+              <span>{SITE_PROFILE.contact.email}</span>
             </motion.a>
           </motion.div>
         </motion.div>
@@ -99,15 +99,15 @@ export function HeroSection() {
           style={{ y: portraitY }}
           className="lg:col-span-6 flex flex-col justify-center"
         >
-          <figure className="bg-[#FFFDF9] dark:bg-[#1A1816] p-3 sm:p-4 border border-[#1C1B19]/12 dark:border-[#F5F1EA]/14 shadow-[0_24px_60px_-28px_rgba(28,27,25,0.18)] dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.7)] max-w-xl w-full lg:ml-auto">
-            <div className="aspect-square w-full overflow-hidden bg-[#EAE2D6] dark:bg-[#26231F]">
+          <figure className="bg-[#FFFDF9] dark:bg-[#1A1816] p-3 sm:p-4 border border-[#1C1B19]/12 dark:border-[#F5F1EA]/14 shadow-[0_24px_60px_-28px_rgba(28,27,25,0.18)] dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.7)] max-w-md w-full lg:ml-auto">
+            <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE2D6] dark:bg-[#26231F]">
               <motion.div style={{ scale: portraitScale }} className="w-full h-full">
                 <SafeImage
                   src={SITE_PROFILE.heroPortraitSrc}
                   alt={SITE_PROFILE.heroPortraitAlt}
                   loading="eager"
                   fallbackTitle={SITE_PROFILE.name}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 hover:scale-[1.03]"
                 />
               </motion.div>
             </div>

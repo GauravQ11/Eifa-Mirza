@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SITE_PROFILE, SPEAKING_SECTION } from '../data/portfolioContent';
 
@@ -9,7 +9,7 @@ export function SpeakingSection() {
       className="relative z-10 border-t border-[#1C1B19]/10 dark:border-[#F5F1EA]/12 py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-5 sm:px-6 md:px-10"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left: Speaking Approach & Direct Phone/WhatsApp CTA */}
+        {/* Left: Speaking Approach & Direct Email CTA */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -54,25 +54,13 @@ export function SpeakingSection() {
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5">
             <motion.a
-              href={`tel:${SITE_PROFILE.contact.phoneHref}`}
+              href={`${SITE_PROFILE.contact.emailHref}?subject=${encodeURIComponent('Speaking Invitation — Eifa Mirza')}`}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3.5 text-sm font-medium bg-[#1C1B19] dark:bg-[#F5F1EA] text-[#FAF8F4] dark:text-[#121110] hover:bg-[#33312E] dark:hover:bg-[#E3DBD0] transition-colors whitespace-nowrap"
             >
-              <Phone className="w-4 h-4" />
-              <span className="tabular-nums">Call {SITE_PROFILE.contact.phoneDisplay}</span>
-            </motion.a>
-
-            <motion.a
-              href={`https://wa.me/${SITE_PROFILE.contact.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3.5 text-sm font-medium border border-[#1C1B19]/25 dark:border-[#F5F1EA]/25 text-[#1C1B19] dark:text-[#F5F1EA] hover:bg-[#F1ECE2] dark:hover:bg-[#1E1C19] transition-colors whitespace-nowrap"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Speaking Invite on WhatsApp</span>
+              <Mail className="w-4 h-4 shrink-0" />
+              <span>Email for Speaking Invite</span>
             </motion.a>
           </div>
         </motion.div>
