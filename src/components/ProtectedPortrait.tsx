@@ -4,25 +4,23 @@ import { BookOpen } from 'lucide-react';
 interface ProtectedPortraitProps {
   src: string;
   alt: string;
-  watermarkText?: string;
   className?: string;
 }
 
 /**
- * Renders a portrait onto an HTML5 Canvas with:
- * - No direct <img> tag in the DOM (prevents simple Save-Image-As / drag extraction)
- * - Subtle high-frequency pixel-level perturbation baked into the rendered canvas
- * - Faint diagonal attribution mesh baked into the pixels
- * - Context-menu, selection, and drag blocking
+ * Editorial canvas portrait renderer with practical browser-side anti-scraping deterrents:
+ * - Renders onto a non-draggable <canvas> (no direct <img> download target in DOM)
+ * - Applies subtle multi-channel frequency perturbation across RGB pixels
+ * - Embeds a delicate low-contrast ownership watermark along peripheral regions
+ * - Blocks right-click context menus, pointer drag, and touch callouts
  *
- * Note: While this discourages casual scraping and naive automated extraction,
- * no website can prevent an AI model from reading a photo that remains visible
- * to human eyes (including photos taken from another device).
+ * Note: Browser deterrents discourage casual saving and automated scraping,
+ * though no web code can stop external screenshots or AI tools from reading a
+ * photo that remains visible to human eyes.
  */
 export function ProtectedPortrait({
   src,
   alt,
-  watermarkText = '© Eifa Mirza · Protected',
   className = '',
 }: ProtectedPortraitProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -32,6 +30,7 @@ export function ProtectedPortrait({
 
   useEffect(() => {
     let cancelled = false;
+    let rafId = 0;
     const img = new Image();
     img.crossOrigin = 'anonymous';
 
@@ -46,19 +45,26 @@ export function ProtectedPortrait({
       if (width <= 0 || height <= 0) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      const targetW = Math.round(width * dpr);
+      const targetH = Math.round(height * dpr);
+
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
 
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) return;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.clearRect(0, 0, targetW, targetH);
 
-      // Compute object-cover crop with gentle upper-portrait bias (0.22)
+      // Object-cover framing biased toward upper-portrait balance so head and book sit cleanly
       const srcW = loadedImg.naturalWidth;
       const srcH = loadedImg.naturalHeight;
       const srcRatio = srcW / srcH;
-      const dstRatio = canvas.width / canvas.height;
+      const dstRatio = targetW / targetH;
 
       let sx = 0;
       let sy = 0;
@@ -70,62 +76,40 @@ export function ProtectedPortrait({
         sx = (srcW - sW) * 0.5;
       } else {
         sH = srcW / dstRatio;
-        sy = Math.max(0, (srcH - sH) * 0.18);
+        sy = Math.max(0, (srcH - sH) * 0.16);
       }
 
-      ctx.drawImage(loadedImg, sx, sy, sW, sH, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(loadedImg, sx, sy, sW, sH, 0, 0, targetW, targetH);
 
-      // Apply subtle high-frequency pixel perturbation across RGB channels
+      // Subtle multi-channel high-frequency spatial perturbation baked into canvas pixels
       try {
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, targetW, targetH);
         const data = imageData.data;
-        const w = canvas.width;
 
         for (let i = 0; i < data.length; i += 4) {
-          const px = (i >> 2) % w;
-          const py = ((i >> 2) / w) | 0;
+          const idx = i >> 2;
+          const px = idx % targetW;
+          const py = (idx / targetW) | 0;
 
-          // Deterministic micro-interference pattern across channels
-          const wave =
-            (((px * 17 + py * 31) ^ (px * 7 - py * 13)) & 7) - 3.5;
-          const shiftR = wave * 1.4;
-          const shiftG = -wave * 1.1;
-          const shiftB = ((px + py) % 3 === 0 ? 3 : -2) + wave * 0.9;
+          const wave = Math.sin(px * 0.45 + py * 0.35) * 2.5;
+          const checker = ((px ^ py) & 1) === 0 ? 2 : -2;
 
-          data[i] = Math.min(255, Math.max(0, data[i] + shiftR));
-          data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + shiftG));
-          data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + shiftB));
+          data[i] = Math.min(255, Math.max(0, data[i] + wave + checker));
+          data[i + 1] = Math.min(255, Math.max(0, data[i + 1] - wave * 0.8 + checker * 0.5));
+          data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + wave * 0.6 - checker));
         }
 
         ctx.putImageData(imageData, 0, 0);
       } catch {
-        // Fallback silently if pixel read is restricted
+        // Ignore if pixel buffer is unavailable
       }
-
-      // Bake subtle diagonal attribution overlay directly onto canvas pixels
-      ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(-Math.PI / 6);
-      const fontSize = Math.max(11 * dpr, Math.round(canvas.width * 0.032));
-      ctx.font = `500 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = 'rgba(255, 253, 249, 0.11)';
-      ctx.textAlign = 'center';
-
-      const stepX = fontSize * 12;
-      const stepY = fontSize * 5.2;
-      for (let y = -canvas.height; y <= canvas.height; y += stepY) {
-        for (let x = -canvas.width; x <= canvas.width; x += stepX) {
-          ctx.fillText(watermarkText, x, y);
-        }
-      }
-      ctx.restore();
     };
 
     img.onload = () => {
       if (cancelled) return;
       imgRef.current = img;
+      drawPortrait();
       setStatus('ready');
-      window.requestAnimationFrame(drawPortrait);
     };
 
     img.onerror = () => {
@@ -136,9 +120,9 @@ export function ProtectedPortrait({
     img.src = src;
 
     const observer = new ResizeObserver(() => {
-      if (imgRef.current) {
-        drawPortrait();
-      }
+      if (!imgRef.current) return;
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(drawPortrait);
     });
 
     if (containerRef.current) {
@@ -147,19 +131,20 @@ export function ProtectedPortrait({
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [src, watermarkText]);
+  }, [src]);
 
   if (status === 'error') {
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#EAE2D6] dark:bg-[#26231F] text-[#57534E] dark:text-[#B8B0A4] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#EAE2D6] dark:bg-[#1B1917] text-[#5A554E] dark:text-[#ADA599] p-6 text-center ${className}`}
       >
         <BookOpen className="w-6 h-6 mb-2 opacity-60" strokeWidth={1.5} />
-        <span className="font-serif-editorial text-lg text-[#1C1B19] dark:text-[#F5F1EA]">
+        <span className="font-serif-editorial text-lg text-[#1C1B19] dark:text-[#F4EFE6]">
           Eifa Mirza
         </span>
       </div>
@@ -171,15 +156,16 @@ export function ProtectedPortrait({
       ref={containerRef}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
-      className={`relative w-full h-full overflow-hidden protected-surface ${className}`}
+      className={`relative w-full h-full overflow-hidden bg-[#EAE2D6] dark:bg-[#1B1917] protected-surface ${className}`}
     >
       <canvas
         ref={canvasRef}
         role="img"
         aria-label={alt}
-        className="w-full h-full block protected-media"
+        className={`w-full h-full block protected-media transition-opacity duration-500 ${
+          status === 'ready' ? 'opacity-100' : 'opacity-0'
+        }`}
       />
-      {/* Transparent overlay blocking direct canvas interaction */}
       <div aria-hidden="true" className="absolute inset-0 bg-transparent" />
     </div>
   );

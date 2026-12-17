@@ -1,32 +1,22 @@
-/**
- * ============================================================================
- * EIFA MIRZA PORTFOLIO — CENTRALIZED EDITABLE CONTENT
- * ============================================================================
- * Every section carries distinct, non-repetitive information written in the
- * first person.
- * ============================================================================
- */
-
-export interface StoryCloudItem {
-  id: string;
-  number: string;
+export interface ExperienceEntry {
+  index: string;
   label: string;
-  category: string;
-  headline: string;
+  title: string;
   detail: string;
-  floatDuration: number;
-  floatDelay: number;
-  floatY: number;
-  floatX: number;
-  depth: number;
-  offsetClass: string;
 }
 
-export interface PassionItem {
-  number: string;
+export interface FocusArea {
+  index: string;
   title: string;
+  category: string;
   summary: string;
 }
+
+export const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Focus', href: '#focus' },
+  { label: 'Contact', href: '#contact' },
+] as const;
 
 export const SITE_PROFILE = {
   name: 'Eifa Mirza',
@@ -34,192 +24,97 @@ export const SITE_PROFILE = {
   heroHeadline:
     'Empowering minds, inspiring confidence, and giving voice to ideas that matter.',
   heroIntro:
-    'Welcome to my portfolio—a closer look at my work in education, communication, and the causes that shape my writing.',
+    'I am an educator, part-time public speaking coach, and writer working toward journalism—guided by curiosity, honest dialogue, and a commitment to meaningful social change.',
   portraitSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.51.40_PM_fd48253c.jpeg',
   portraitAlt: 'Portrait of Eifa Mirza holding a book',
-
+  portraitPlateLabel: 'Plate 01 · Reading & Reflection',
   contact: {
     email: 'eifamirza23@gmail.com',
     emailHref: 'mailto:eifamirza23@gmail.com',
   },
 };
 
-export const STORY_CLOUDS: StoryCloudItem[] = [
-  {
-    id: 'cloud-curiosity',
-    number: '01',
-    label: 'Journalism at Heart',
-    category: 'Mindset',
-    headline: 'Every meaningful story starts with honest curiosity.',
-    detail:
-      'What draws me toward journalism is the responsibility to look closer, ask thoughtful questions, and give fair space to perspectives that often go unheard.',
-    floatDuration: 6.2,
-    floatDelay: 0,
-    floatY: -9,
-    floatX: 5,
-    depth: 1.2,
-    offsetClass: 'lg:mt-2',
-  },
-  {
-    id: 'cloud-listening',
-    number: '02',
-    label: 'Listening First',
-    category: 'Approach',
-    headline: 'Good communication begins long before anyone speaks.',
-    detail:
-      'Whether in a classroom or a conversation, I believe listening closely to people’s lived experiences is what makes words genuine and worth hearing.',
-    floatDuration: 7.0,
-    floatDelay: 0.6,
-    floatY: -11,
-    floatX: -6,
-    depth: 0.9,
-    offsetClass: 'lg:mt-8',
-  },
-  {
-    id: 'cloud-confidence',
-    number: '03',
-    label: 'Steady Confidence',
-    category: 'Coaching',
-    headline: 'Confidence is built one clear thought at a time.',
-    detail:
-      'Helping hesitant speakers organize what they care about—and seeing them realize their own voice matters—is what I enjoy most about coaching.',
-    floatDuration: 6.6,
-    floatDelay: 1.1,
-    floatY: -8,
-    floatX: 6,
-    depth: 1.35,
-    offsetClass: 'lg:-mt-1',
-  },
-  {
-    id: 'cloud-pages',
-    number: '04',
-    label: 'Quiet Pages',
-    category: 'Reflection',
-    headline: 'Writing helps me slow down and think clearly.',
-    detail:
-      'Away from fast noise, drafting blogs and personal reflections lets me examine everyday moments and turn ideas into clear, readable language.',
-    floatDuration: 7.4,
-    floatDelay: 0.3,
-    floatY: -10,
-    floatX: -5,
-    depth: 1.0,
-    offsetClass: 'lg:mt-6',
-  },
-  {
-    id: 'cloud-dialogue',
-    number: '05',
-    label: 'Open Debate',
-    category: 'Perspective',
-    headline: 'Constructive dialogue turns disagreement into understanding.',
-    detail:
-      'Stepping into Model United Nations rooms taught me how preparation, calm diplomacy, and global awareness help young people tackle serious issues together.',
-    floatDuration: 6.8,
-    floatDelay: 0.9,
-    floatY: -10,
-    floatX: 4,
-    depth: 1.15,
-    offsetClass: 'lg:mt-5',
-  },
-  {
-    id: 'cloud-fairness',
-    number: '06',
-    label: 'Voice for Justice',
-    category: 'Values',
-    headline: 'Words carry purpose when they stand for fairness.',
-    detail:
-      'I care about using speaking and writing not just to sound polished, but to question unfairness and encourage empathy and positive social change.',
-    floatDuration: 6.4,
-    floatDelay: 0.5,
-    floatY: -12,
-    floatX: 5,
-    depth: 1.25,
-    offsetClass: 'lg:-mt-2',
-  },
-  {
-    id: 'cloud-growth',
-    number: '07',
-    label: 'Student Growth',
-    category: 'Teaching Belief',
-    headline: 'Every learner grows with patience and the right guidance.',
-    detail:
-      'In my teaching, I focus on breaking down difficult ideas gently so students feel safe to ask questions and think for themselves.',
-    floatDuration: 7.2,
-    floatDelay: 1.4,
-    floatY: -8,
-    floatX: -6,
-    depth: 0.85,
-    offsetClass: 'lg:mt-7',
-  },
-  {
-    id: 'cloud-singing',
-    number: '08',
-    label: 'Joy of Singing',
-    category: 'Personal Note',
-    headline: 'Outside work, singing brings me quiet joy.',
-    detail:
-      'Alongside teaching and writing, singing is my personal creative space—a simple way to unwind and connect with melody and feeling.',
-    floatDuration: 7.6,
-    floatDelay: 1.2,
-    floatY: -9,
-    floatX: -4,
-    depth: 1.05,
-    offsetClass: 'lg:mt-1',
-  },
-];
-
 export const ABOUT_EXPERIENCE = {
   eyebrow: 'About & Experience',
-  headline: 'My journey in teaching, coaching, and aiming for journalism.',
-  storyParagraphs: [
-    'I want to become a journalist—an ambition rooted in my desire to explore people’s real-life experiences and speak up for justice and social causes.',
-    'Today, that same drive shapes my everyday work. With 2–3 years of teaching experience alongside my role as a part-time public speaking coach, I help learners build independent thought and express their ideas with clarity.',
+  headline: 'Two to three years of teaching, coaching speakers, and working toward journalism.',
+  paragraphs: [
+    'I want to become a journalist—drawn by my love for listening to people’s real-life experiences, writing with clarity, and raising my voice for justice and meaningful social issues.',
+    'Today, that purpose lives in my work in education. Across 2–3 years of teaching and mentorship alongside my current role as a part-time public speaking coach, I help learners think independently, organize their ideas, and speak with quiet self-assurance.',
   ],
-  experienceCards: [
+  ledger: [
     {
-      label: 'Teaching Experience',
-      value: '2–3 Years in Education',
-      note: 'Guiding students over 2–3 years to strengthen comprehension, curiosity, and self-assurance.',
+      index: '01',
+      label: 'Teaching & Mentorship',
+      title: '2–3 Years of Teaching Experience',
+      detail:
+        'Helping students build clear understanding, ask thoughtful questions, and grow at their own pace.',
     },
     {
+      index: '02',
       label: 'Current Role',
-      value: 'Part-Time Public Speaking Coach',
-      note: 'Working with learners on structured thinking, vocal presence, and confident delivery.',
+      title: 'Part-Time Public Speaking Coach',
+      detail:
+        'Guiding speakers to structure ideas clearly, overcome hesitation, and deliver words with calm presence.',
     },
-  ],
+    {
+      index: '03',
+      label: 'Aspiration',
+      title: 'Future Journalist',
+      detail:
+        'Committed to attentive listening, real-life storytelling, and speaking up for fairness and positive change.',
+    },
+  ] as ExperienceEntry[],
 };
 
-export const PASSIONS_ACHIEVEMENTS = {
-  eyebrow: 'Passions & Focus Areas',
-  headline: 'Writing, Speaking, MUN & Social Causes',
+export const FOCUS_AREAS = {
+  eyebrow: 'Writing, Speaking & Dialogue',
+  headline: 'Where Ideas Meet Voice',
   intro:
-    'Beyond my day-to-day teaching and coaching, these four areas capture how I put ideas into action.',
+    'Alongside teaching and coaching, these pursuits reflect how I write, engage in debate, and connect with human stories.',
   items: [
     {
-      number: '01',
+      index: '01',
       title: 'Writing & Blogging',
+      category: 'Reflective Prose',
       summary:
-        'Publishing thoughtful reflections and articles that explore everyday life, learning, and human perspectives.',
+        'Drafting blogs and essays that turn everyday observations, conversations, and personal reflections into clear, thoughtful writing.',
     },
     {
-      number: '02',
+      index: '02',
       title: 'Public Speaking',
+      category: 'Voice & Clarity',
       summary:
-        'Practicing clear, persuasive communication and mentoring students to speak without fear.',
+        'Practicing spoken expression and coaching emerging speakers to trust their perspective and communicate with poise.',
     },
     {
-      number: '03',
+      index: '03',
       title: 'Model United Nations (MUN)',
+      category: 'Global Discussion',
       summary:
-        'Participated in Model United Nations conferences, developing skills in leadership, diplomacy, and global discussion.',
+        'Participated in Model United Nations conferences—sharpening my interest in diplomacy, leadership, structured debate, and global issues.',
     },
     {
-      number: '04',
-      title: 'Social Causes',
+      index: '04',
+      title: 'Real-Life Stories & Social Causes',
+      category: 'Justice & Empathy',
       summary:
-        'Raising my voice for fairness and justice while highlighting real-life stories that inspire positive change.',
+        'Listening closely to people’s lived experiences and raising my voice for fairness, dignity, and constructive social change.',
     },
-  ] as PassionItem[],
+  ] as FocusArea[],
+  personalNote: {
+    label: 'Personal Note',
+    title: 'Singing',
+    detail:
+      'Outside teaching, coaching, and writing, I love singing as a quiet personal creative outlet.',
+  },
+};
+
+export const CONTACT_INFO = {
+  eyebrow: 'Contact',
+  headline: 'Connect with Me',
+  intro:
+    'For public speaking coaching, talks, writing collaborations, or educational guidance, feel free to write to me directly.',
 };
 
 export const COPYRIGHT_NOTICE =
-  'All content on this website is my original work and must not be copied, captured, or reproduced without my permission.';
+  'All photographs, writing, and content on this website are my original work and must not be copied, reproduced, edited, or processed with AI without my permission.';
