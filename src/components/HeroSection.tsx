@@ -6,7 +6,7 @@ import { ProtectedPortrait } from './ProtectedPortrait';
 
 const MARQUEE_ITEMS = [
   'Educator',
-  'Public Speaking Coach',
+  'Public Speaking',
   'Writer & Blogger',
   'Future Journalist',
   'Model United Nations',
