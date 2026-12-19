@@ -25,7 +25,7 @@ export const SITE_PROFILE = {
     'Empowering minds, inspiring confidence, and giving voice to ideas that matter.',
   heroIntro:
     'I am an educator and writer working toward journalism—guided by curiosity, honest dialogue, and a commitment to meaningful social change.',
-  portraitSrc: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_7.51.40_PM_fd48253c.jpeg',
+  portraitSrc: `${import.meta.env.BASE_URL}images/eifa-mirza-portrait.jpeg`,
   portraitAlt: 'Portrait of Eifa Mirza holding a book',
   portraitPlateLabel: 'Plate 01 · Reading & Reflection',
   contact: {

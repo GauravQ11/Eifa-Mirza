@@ -8,15 +8,8 @@ interface ProtectedPortraitProps {
 }
 
 /**
- * Editorial canvas portrait renderer with practical browser-side anti-scraping deterrents:
- * - Renders onto a non-draggable <canvas> (no direct <img> download target in DOM)
- * - Applies subtle multi-channel frequency perturbation across RGB pixels
- * - Embeds a delicate low-contrast ownership watermark along peripheral regions
- * - Blocks right-click context menus, pointer drag, and touch callouts
- *
- * Note: Browser deterrents discourage casual saving and automated scraping,
- * though no web code can stop external screenshots or AI tools from reading a
- * photo that remains visible to human eyes.
+ * Renders the portrait onto a non-draggable HTML5 canvas with subtle
+ * frequency perturbation and blocks right-click and drag-save actions.
  */
 export function ProtectedPortrait({
   src,
@@ -32,7 +25,6 @@ export function ProtectedPortrait({
     let cancelled = false;
     let rafId = 0;
     const img = new Image();
-    img.crossOrigin = 'anonymous';
 
     const drawPortrait = () => {
       const container = containerRef.current;
