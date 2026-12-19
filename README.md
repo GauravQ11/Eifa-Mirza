@@ -26,3 +26,10 @@ npm run preview
 ```
 
 The compiled static site is written to `dist/`.
+
+## Deployment (Cloudflare Pages / GitHub Pages)
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Node version:** `22` (configured in `.node-version`)
+

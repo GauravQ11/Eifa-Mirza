@@ -7,7 +7,6 @@ coverage/
 *.local
 .vscode/
 .idea/
-.aistudio/
 metadata.json
 .env*
 !.env.example

@@ -7,13 +7,17 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PassionsSection } from './components/PassionsSection';
 
-export default function App() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    const saved = window.localStorage.getItem('eifa-theme-preference');
-    if (saved === 'light') return false;
+function getInitialTheme(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return window.localStorage.getItem('eifa-theme-preference') !== 'light';
+  } catch {
     return true;
-  });
+  }
+}
+
+export default function App() {
+  const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -22,7 +26,11 @@ export default function App() {
   const toggleTheme = () => {
     setIsDark((prev) => {
       const next = !prev;
-      window.localStorage.setItem('eifa-theme-preference', next ? 'dark' : 'light');
+      try {
+        window.localStorage.setItem('eifa-theme-preference', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
       return next;
     });
   };
